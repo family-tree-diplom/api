@@ -16,7 +16,9 @@ final class PeopleToTreeFactory implements FactoryInterface {
         return new PeopleToTree(
             id: $item->get('id', 0, Input\Filter::INT),
             peoples_id: $item->get('peoples_id', null, Input\Filter::INT),
-            trees_id: $item->get('trees_id', null, Input\Filter::INT)
+            trees_id: $item->get('trees_id', null, Input\Filter::INT),
+            x: $item->get('x', null, Input\Filter::FLOAT),
+            y: $item->get('y', null, Input\Filter::FLOAT)
         );
     }
 }

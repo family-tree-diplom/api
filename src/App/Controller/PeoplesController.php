@@ -82,6 +82,8 @@ class PeoplesController extends AbstractController {
             $tree = $treeFactory->create([
                 'peoples_id' => $id,
                 'trees_id' => $treeId,
+                'x' => 0,
+                'y' => 0,
             ]);
 
             $repositoryTree->save($tree, true);
@@ -117,5 +119,39 @@ class PeoplesController extends AbstractController {
         $people = $input->get('people', [], Input\Filter::ARRAY);
         $repository = new PeopleRepository();
         return $repository->update((new PeopleFactory())->create($people));
+    }
+
+    /**
+     * @throws Throwable
+     * @throws Exception
+     */
+    public function align(Input $input) {
+        $peoples = $this->default($input);
+        $treeId = $input->get('treeId', 1, Input\Filter::INT);
+        $pptFactory = new PeopleToTreeRepository();
+        $pttRepository = new PeopleToTreeRepository();
+
+        $peoplesTmp = [];
+        foreach ($peoples as $people) {
+            $peopleNew = clone $people;
+            $relation = $pttRepository->read(['peoples_id' => $people->id, 'trees_id' => $treeId])[0];
+            $peopleNew->x = $relation->x;
+            $peopleNew->y = $relation->y;
+            $peoplesTmp[] = $peopleNew;
+        }
+
+        $relationRepository = new RelationRepository();
+        $marriageGap = 350;
+
+        $done = [];
+        foreach ($peoplesTmp as $people) {
+            foreach ($people->relations as $relation) {
+                if ($relation->type === "marriage") {
+                    $cord = $pttRepository->read(['peoples_id' => $relation->id, 'trees_id' => $treeId])[0];
+                    $done[] = $relation->id;
+                }
+            }
+        }
+        return $peoplesTmp;
     }
 }

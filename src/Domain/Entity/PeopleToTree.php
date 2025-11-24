@@ -15,8 +15,16 @@ use OpenCCK\Domain\Repository\PeopleToTreeRepository;
 final class PeopleToTree implements EntityInterface {
     public function __construct(
         #[Column(type: 'primary')] public int $id,
-        #[BelongsTo(target: People::class, innerKey: 'peoples_id', cascade: true, nullable: true)] public ?int $peoples_id=null,
-        #[BelongsTo(target: Tree::class, innerKey: 'trees_id', cascade: true, nullable: true)] public ?int $trees_id=null,
+        #[
+            BelongsTo(target: People::class, innerKey: 'peoples_id', cascade: true, nullable: true)
+        ]
+        public ?int $peoples_id = null,
+        #[
+            BelongsTo(target: Tree::class, innerKey: 'trees_id', cascade: true, nullable: true)
+        ]
+        public ?int $trees_id = null,
+        #[Column(type: 'float', default: 0.0)] public float $x,
+        #[Column(type: 'float', default: 0.0)] public float $y
     ) {
     }
 

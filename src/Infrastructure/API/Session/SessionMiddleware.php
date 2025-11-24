@@ -63,7 +63,9 @@ class SessionMiddleware implements Middleware {
         }
 
         if ($id === null || ($session->isRead() && $session->isEmpty())) {
-            $attributes = $this->cookieAttributes->withExpiry(new \DateTimeImmutable('@0', new \DateTimeZone('UTC')));
+            $expiry = new \DateTimeImmutable('@0', new \DateTimeZone('UTC'));
+            $expiry->setTimezone(new \DateTimeZone(\OpenCCK\getEnv('SYS_TIMEZONE') ?? 'UTC'));
+            $attributes = $this->cookieAttributes->withExpiry($expiry);
 
             $response->setCookie(new ResponseCookie($this->cookieName, '', $attributes));
         } else {
